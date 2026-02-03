@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bjkvdyxdbjms"]
+
+[ext_resource type="Script" uid="uid://dbsqrqc66ecgd" path="res://Scripts/blacksmith.gd" id="1_poeyg"]
+[ext_resource type="Texture2D" uid="uid://bcaem23yf0t3r" path="res://Tilesets/Sprite Sheets/Blacksmith/Blacksmith front idle.png" id="1_qks10"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_poeyg"]
+atlas = ExtResource("1_qks10")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddpfp"]
+atlas = ExtResource("1_qks10")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttmx3"]
+atlas = ExtResource("1_qks10")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx03g"]
+atlas = ExtResource("1_qks10")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kkamh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_poeyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddpfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttmx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx03g")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.97
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_awj0b"]
+size = Vector2(22, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_poeyg"]
+size = Vector2(65, 57)
+
+[node name="Blacksmith" type="CharacterBody2D" unique_id=816712034]
+script = ExtResource("1_poeyg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=73590103]
+sprite_frames = SubResource("SpriteFrames_kkamh")
+animation = &"Idle"
+frame_progress = 0.082677424
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=665388540]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_awj0b")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=627568707]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2045924064]
+position = Vector2(-0.5, -1.5)
+shape = SubResource("RectangleShape2D_poeyg")

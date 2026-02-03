@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://kogkcwnlxgrl"]
+
+[ext_resource type="Script" uid="uid://dyv4fkas6eyn1" path="res://Scenes/cockroach.gd" id="1_3dcmv"]
+[ext_resource type="Texture2D" uid="uid://dju0k7a1lkxrk" path="res://Tilesets/Sprite Sheets/Cockroach/cockroach.png" id="2_h7lug"]
+[ext_resource type="Script" uid="uid://cl30s46xuqs25" path="res://Scripts/area_2d.gd" id="3_bjv7j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nt8o"]
+atlas = ExtResource("2_h7lug")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8s8vo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nt8o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_poeyg"]
+size = Vector2(34.5, 29)
+
+[node name="Cockroach" type="CharacterBody2D" unique_id=816712034]
+script = ExtResource("1_3dcmv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=73590103]
+sprite_frames = SubResource("SpriteFrames_8s8vo")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=627568707]
+script = ExtResource("3_bjv7j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2045924064]
+position = Vector2(-2.25, 0)
+shape = SubResource("RectangleShape2D_poeyg")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

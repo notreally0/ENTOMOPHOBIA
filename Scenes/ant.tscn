@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://nv1huyv5bbk5"]
+
+[ext_resource type="Texture2D" uid="uid://n2f4f7bkejbf" path="res://Tilesets/Sprite Sheets/Ant/ant.png" id="1_3vc7g"]
+[ext_resource type="Script" uid="uid://bexpquppw71kx" path="res://Scripts/ant.gd" id="1_fd48h"]
+[ext_resource type="Script" uid="uid://cl30s46xuqs25" path="res://Scripts/area_2d.gd" id="3_wtaqj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ydk5"]
+atlas = ExtResource("1_3vc7g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f6dov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ydk5")
+}],
+"loop": true,
+"name": &"Dying",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fd48h"]
+size = Vector2(27, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yntpf"]
+size = Vector2(31, 22)
+
+[node name="Ant" type="CharacterBody2D" unique_id=1454618299]
+script = ExtResource("1_fd48h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=139888543]
+sprite_frames = SubResource("SpriteFrames_f6dov")
+animation = &"Dying"
+frame_progress = 0.9916181
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=883985361]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_fd48h")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1578060972]
+script = ExtResource("3_wtaqj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=885621795]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_yntpf")

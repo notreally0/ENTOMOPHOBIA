@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d4d3yuupl3fvd"]
+
+[ext_resource type="Texture2D" uid="uid://wp7caiawtf3h" path="res://Tilesets/Sprite Sheets/Bee/Bee.png" id="1_1cg8v"]
+[ext_resource type="Script" uid="uid://cl30s46xuqs25" path="res://Scripts/area_2d.gd" id="3_qxbm7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiy0m"]
+atlas = ExtResource("1_1cg8v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_acc7d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiy0m")
+}],
+"loop": false,
+"name": &"Dying",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8hal"]
+size = Vector2(24, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2af24"]
+size = Vector2(25, 20)
+
+[node name="Bee" type="CharacterBody2D" unique_id=559785140]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=707067784]
+sprite_frames = SubResource("SpriteFrames_acc7d")
+animation = &"Dying"
+frame_progress = 0.2969096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=634531661]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_a8hal")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2089527242]
+script = ExtResource("3_qxbm7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1839800664]
+position = Vector2(0.5, -3)
+shape = SubResource("RectangleShape2D_2af24")

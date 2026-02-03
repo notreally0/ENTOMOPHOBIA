@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bftt0lu3jh0ls"]
+
+[ext_resource type="Texture2D" uid="uid://bsit3mpybmygf" path="res://Tilesets/Sprite Sheets/Character's friend/Character Friend front idle.png" id="1_eio0x"]
+[ext_resource type="Script" uid="uid://6bksebbcwmet" path="res://Scripts/character's_frnd.gd" id="1_r22em"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r22em"]
+atlas = ExtResource("1_eio0x")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7x7oq"]
+atlas = ExtResource("1_eio0x")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se3dx"]
+atlas = ExtResource("1_eio0x")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7dvu"]
+atlas = ExtResource("1_eio0x")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pdjr4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r22em")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7x7oq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se3dx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7dvu")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5utg"]
+size = Vector2(24, 29)
+
+[node name="Character\'s Frnd" type="CharacterBody2D" unique_id=911293659]
+script = ExtResource("1_r22em")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=336400146]
+sprite_frames = SubResource("SpriteFrames_pdjr4")
+animation = &"Idle"
+frame = 1
+frame_progress = 0.1723363
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517601810]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_i5utg")

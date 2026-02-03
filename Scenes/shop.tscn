@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cr04o2qm50fkf"]
+
+[ext_resource type="Texture2D" uid="uid://j2eandiku4ip" path="res://Tilesets/Sprite Sheets/Menu/Shop UI/Shop.png" id="1_a0mxf"]
+[ext_resource type="Texture2D" uid="uid://de4aerlijnlmn" path="res://Tilesets/Sprite Sheets/Menu/Press Button/Press button.png" id="2_2shtd"]
+
+[node name="Shop" type="Control" unique_id=340647712]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=70452881]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 71.0
+offset_right = 830.0
+offset_bottom = 549.0
+texture = ExtResource("1_a0mxf")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2003789606]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 480.0
+offset_right = 371.0
+offset_bottom = 572.0
+texture = ExtResource("2_2shtd")
+
+[node name="Button" type="Button" parent="TextureRect2" unique_id=540698955]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 29.0
+offset_right = 111.0
+offset_bottom = 65.0
+flat = true

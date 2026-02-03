@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c564ba3fy1iil"]
+
+[ext_resource type="Script" uid="uid://06rr1x18s3f5" path="res://Scripts/villagers.gd" id="1_11ffg"]
+[ext_resource type="Texture2D" uid="uid://bwg835rxs7j8h" path="res://Tilesets/Sprite Sheets/Villager/Villager front idle.png" id="1_aoyh8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11ffg"]
+atlas = ExtResource("1_aoyh8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r385k"]
+atlas = ExtResource("1_aoyh8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pmpj"]
+atlas = ExtResource("1_aoyh8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6aa6k"]
+atlas = ExtResource("1_aoyh8")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g2y70"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ffg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r385k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pmpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6aa6k")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfe5h"]
+size = Vector2(24, 30)
+
+[node name="Villagers" type="CharacterBody2D" unique_id=1634708515]
+script = ExtResource("1_11ffg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=342258589]
+sprite_frames = SubResource("SpriteFrames_g2y70")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767444471]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_qfe5h")

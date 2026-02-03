@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dfersm7pewtdp"]
+
+[ext_resource type="Texture2D" uid="uid://br86y4448jbb" path="res://Tilesets/Sprite Sheets/Menu/Main Menu/Main menu.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://dc2ihp77k1yk3" path="res://Scripts/main_menu.gd" id="1_48xlc"]
+
+[node name="Main menu" type="Control" unique_id=1188591423]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_48xlc")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1453197978]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_28flt")
+
+[node name="Play" type="Button" parent="." unique_id=977471936]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 243.0
+offset_right = 304.0
+offset_bottom = 267.0
+flat = true
+
+[node name="Exit" type="Button" parent="." unique_id=685856082]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 272.0
+offset_right = 305.0
+offset_bottom = 298.0
+flat = true
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
